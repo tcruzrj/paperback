@@ -15283,8 +15283,9 @@ var _Sources = (() => {
 
   // src/MangaFox/MangaFox.ts
   var FF_DOMAIN = "https://fanfox.net";
+  var DESKTOP_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Safari/605.1.15";
   var MangaFoxInfo = {
-    version: "3.0.7",
+    version: "3.0.8",
     name: "MangaFox",
     icon: "icon.png",
     author: "Netsky",
@@ -15306,7 +15307,7 @@ var _Sources = (() => {
               ...request.headers ?? {},
               ...{
                 "referer": `${FF_DOMAIN}/`,
-                "user-agent": await this.requestManager.getDefaultUserAgent()
+                "user-agent": DESKTOP_UA
               }
             }, request.cookies = [
               App.createCookie({ name: "isAdult", value: "1", domain: "fanfox.net" })
@@ -15331,7 +15332,7 @@ var _Sources = (() => {
       return App.createRequest({
         url: FF_DOMAIN,
         method: "GET",
-        headers: { referer: `${FF_DOMAIN}/`, "user-agent": await this.requestManager.getDefaultUserAgent() }
+        headers: { referer: `${FF_DOMAIN}/`, "user-agent": DESKTOP_UA }
       });
     }
     getMangaShareUrl(mangaId2) {

@@ -15281,8 +15281,9 @@ var _Sources = (() => {
 
   // src/MangaHere/MangaHere.ts
   var MH_DOMAIN = "https://www.mangahere.cc";
+  var DESKTOP_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Safari/605.1.15";
   var MangaHereInfo = {
-    version: "3.0.6",
+    version: "3.0.7",
     name: "MangaHere",
     icon: "icon.png",
     author: "Netsky",
@@ -15304,7 +15305,7 @@ var _Sources = (() => {
               ...request.headers ?? {},
               ...{
                 "referer": `${MH_DOMAIN}/`,
-                "user-agent": await this.requestManager.getDefaultUserAgent()
+                "user-agent": DESKTOP_UA
               }
             }, request.cookies = [
               App.createCookie({ name: "isAdult", value: "1", domain: "www.mangahere.cc" })
@@ -15329,7 +15330,7 @@ var _Sources = (() => {
       return App.createRequest({
         url: MH_DOMAIN,
         method: "GET",
-        headers: { referer: `${MH_DOMAIN}/`, "user-agent": await this.requestManager.getDefaultUserAgent() }
+        headers: { referer: `${MH_DOMAIN}/`, "user-agent": DESKTOP_UA }
       });
     }
     getMangaShareUrl(mangaId2) {
