@@ -1,16 +1,26 @@
 {
   "name": "mangademon-fix",
   "version": "0.8.0",
-  "repositoryName": "MangaDemon Fix (0.8)",
-  "description": "MangaDemon (demonicscans.org) para Paperback 0.8 com bypass de Cloudflare",
+  "repositoryName": "Thiago's Extensions (0.8)",
+  "description": "Extens\u00f5es Paperback 0.8 corrigidas (bypass de Cloudflare)",
   "main": "index.js",
-  "scripts": { "bundle": "npx paperback bundle", "serve": "npx paperback serve" },
+  "scripts": {
+    "bundle": "npx paperback bundle",
+    "serve": "npx paperback serve"
+  },
   "author": "Thiago",
   "license": "GPL-3.0-or-later",
-  "devDependencies": { "typescript": "^4.9.5" },
+  "devDependencies": {
+    "typescript": "^4.9.5",
+    "@types/crypto-js": "^4.1.1"
+  },
   "dependencies": {
     "@paperback/toolchain": "0.8.7",
     "@paperback/types": "0.8.7",
-    "cheerio": "1.0.0-rc.12"
+    "cheerio": "1.0.0-rc.12",
+    "buffer": "^6.0.3",
+    "html-entities": "^2.5.2",
+    "crypto-js": "^4.1.1",
+    "entities": "^4.4.0"
   }
 }
