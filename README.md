@@ -6,6 +6,6 @@ Sources corrigidas para o erro `MethodNotImplementedError: getCloudflareBypassRe
 - BatoTo, Hentai2Read, MangaDex, MangaPlus, NHentai (de TheNetsky/community-extensions)
 - MangaPill, WeebCentral (de GabrielCWT/gabe-extensions)
 
-Repositório: https://tcruzrj.github.io/paperback-mangademon/0.8
+Repositório: https://tcruzrj.github.io/Paperback/0.8
 
 Licença GPL-3.0; créditos aos autores originais.
