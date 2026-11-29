@@ -34,9 +34,11 @@ import {
 import { URLBuilder } from './MangaFoxHelper'
 
 const FF_DOMAIN = 'https://fanfox.net'
+const DESKTOP_UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Safari/605.1.15'
+// UA de desktop: com o UA de iPhone o site redireciona para o m.* (fora do ar) e a requisição trava (AsyncOperationTimedOutError)
 
 export const MangaFoxInfo: SourceInfo = {
-    version: '3.0.7',
+    version: '3.0.8',
     name: 'MangaFox',
     icon: 'icon.png',
     author: 'Netsky',
@@ -59,7 +61,7 @@ export class MangaFox implements SearchResultsProviding, MangaProviding, Chapter
                     ...(request.headers ?? {}),
                     ...{
                         'referer': `${FF_DOMAIN}/`,
-                        'user-agent': await this.requestManager.getDefaultUserAgent()
+                        'user-agent': DESKTOP_UA
                     }
                 }, request.cookies = [
                     App.createCookie({ name: 'isAdult', value: '1', domain: 'fanfox.net' })
@@ -85,7 +87,7 @@ export class MangaFox implements SearchResultsProviding, MangaProviding, Chapter
         return App.createRequest({
             url: FF_DOMAIN,
             method: 'GET',
-            headers: { referer: `${FF_DOMAIN}/`, 'user-agent': await this.requestManager.getDefaultUserAgent() }
+            headers: { referer: `${FF_DOMAIN}/`, 'user-agent': DESKTOP_UA }
         })
     }
 
