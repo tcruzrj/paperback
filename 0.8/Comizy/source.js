@@ -14968,8 +14968,10 @@ var _Sources = (() => {
     });
   }
   function chapterPages(html3) {
-    const pages = pageProps(html3).initialChapter?.images;
-    if (!pages?.length || pages.some((url) => !/^https?:\/\//i.test(url))) {
+    const chapter = pageProps(html3).initialChapter;
+    const raw = chapter?.pages ?? chapter?.images ?? [];
+    const pages = raw.map((p) => typeof p === "string" ? p : p?.url ?? "").filter(Boolean);
+    if (!pages.length || pages.some((url) => !/^https?:\/\//i.test(url))) {
       throw new Error("Comizy: chapter images unavailable.");
     }
     return pages;
@@ -14989,7 +14991,7 @@ var _Sources = (() => {
   var DOMAIN = "https://comizy.io";
   var API = "https://api.comizy.io";
   var ComizyInfo = {
-    version: "1.0.0",
+    version: "1.0.1",
     name: "Comizy",
     icon: "icon.png",
     author: "Thiago",
