@@ -10,7 +10,7 @@ const DOMAIN = 'https://comizy.io'
 const API = 'https://api.comizy.io'
 
 export const ComizyInfo: SourceInfo = {
-    version: '1.0.0', name: 'Comizy', icon: 'icon.png', author: 'Thiago',
+    version: '1.0.1', name: 'Comizy', icon: 'icon.png', author: 'Thiago',
     description: 'English manga, manhwa and manhua from Comizy.',
     websiteBaseURL: DOMAIN, contentRating: ContentRating.MATURE, sourceTags: [],
     intents: SourceIntents.MANGA_CHAPTERS | SourceIntents.HOMEPAGE_SECTIONS | SourceIntents.CLOUDFLARE_BYPASS_REQUIRED,

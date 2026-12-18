@@ -71,8 +71,11 @@ export function chapters(entries: ChapterEntry[]) {
 }
 
 export function chapterPages(html: string): string[] {
-    const pages = pageProps<{ initialChapter?: { images: string[] } }>(html).initialChapter?.images
-    if (!pages?.length || pages.some(url => !/^https?:\/\//i.test(url))) {
+    // O site trocou "images: string[]" por "pages: { url, width, height }[]" (dez/2026). Aceita os dois formatos.
+    const chapter = pageProps<{ initialChapter?: { images?: string[]; pages?: ({ url?: string } | string)[] } }>(html).initialChapter
+    const raw = chapter?.pages ?? chapter?.images ?? []
+    const pages = raw.map(p => (typeof p === 'string' ? p : p?.url ?? '')).filter(Boolean)
+    if (!pages.length || pages.some(url => !/^https?:\/\//i.test(url))) {
         throw new Error('Comizy: chapter images unavailable.')
     }
     return pages
