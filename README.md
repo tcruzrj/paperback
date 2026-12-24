@@ -13,3 +13,5 @@ Repositório (cole no Paperback): https://tcruzrj.github.io/paperback/0.8
 Página com botão "Add to Paperback": https://tcruzrj.github.io/paperback/
 
 Licença GPL-3.0; créditos aos autores originais.
+
+- AsuraScans 5.0.0 (nova, para asurascans.com) e AllPornComic (de TheNetsky/extensions-generic-0.8, tema Madara)
